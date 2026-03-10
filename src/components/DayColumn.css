@@ -1,0 +1,219 @@
+/* ── DayColumn.css ── individual day card and blocks ───────────── */
+
+.day-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── DAY HEADER ─────────────────────────────────────────────────── */
+.day-header {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border-top: 3px solid currentColor;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+
+.day-name {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.day-theme {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.day-header-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--subtle);
+  font-size: 14px;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color var(--transition);
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.day-header-btn:hover { color: var(--text); }
+
+/* ── TIME BLOCK ─────────────────────────────────────────────────── */
+.block {
+  border-radius: 7px;
+  padding: 9px 10px 8px;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 7px 0 0 7px;
+  background: currentColor;
+}
+
+.block:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.block-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.block:hover .block-actions {
+  opacity: 1;
+}
+
+.block-action-btn {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  transition: all var(--transition);
+}
+
+.block-action-btn:hover {
+  background: white;
+  color: var(--text);
+}
+
+.block-action-btn.delete:hover {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+[data-theme="dark"] .block-action-btn {
+  background: rgba(40,38,35,0.9);
+  border-color: rgba(255,255,255,0.08);
+}
+
+[data-theme="dark"] .block-action-btn:hover {
+  background: #2e2c2a;
+  color: var(--text);
+}
+
+[data-theme="dark"] .block-action-btn.delete:hover {
+  background: #2d1515;
+  color: #f87171;
+  border-color: #7f1d1d;
+}
+
+.block-time {
+  font-size: 9.5px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  padding-left: 8px;
+}
+
+.block-task {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text);
+  padding-left: 8px;
+  padding-right: 40px; /* space for action buttons */
+}
+
+.block-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding-left: 8px;
+}
+
+.block-client {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.block-dur {
+  font-size: 9px;
+  color: var(--muted);
+  background: rgba(0,0,0,0.04);
+  padding: 2px 6px;
+  border-radius: 100px;
+}
+
+/* ── BLOCK COLOR THEMES ─────────────────────────────────────────── */
+.c-ana    { background: #f3eeff; border-color: #ddd6fe; color: #7c3aed; }
+.c-karine { background: #fdf2f8; border-color: #fbcfe8; color: #db2777; }
+.c-jean   { background: #f0fdf4; border-color: #bbf7d0; color: #16a34a; }
+.c-admin  { background: #f8fafc; border-color: #e2e8f0; color: #64748b; }
+.c-udemy  { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
+.c-meet   { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.c-break  { background: #faf9f7; border-color: var(--border); color: var(--subtle); opacity: 0.7; }
+
+/* ── Dark mode block overrides ──────────────────────────────────── */
+[data-theme="dark"] .c-ana    { background: #1e1529; border-color: #3b2a5e; color: #a78bfa; }
+[data-theme="dark"] .c-karine { background: #1f1120; border-color: #6b2448; color: #f472b6; }
+[data-theme="dark"] .c-jean   { background: #0f1f14; border-color: #1a4a28; color: #4ade80; }
+[data-theme="dark"] .c-admin  { background: #161b22; border-color: #2d3748; color: #94a3b8; }
+[data-theme="dark"] .c-udemy  { background: #0f1a2e; border-color: #1e3a6a; color: #60a5fa; }
+[data-theme="dark"] .c-meet   { background: #1f1a0e; border-color: #5c4a1a; color: #fbbf24; }
+[data-theme="dark"] .c-break  { background: #161514; border-color: var(--border); color: var(--subtle); opacity: 0.6; }
+
+[data-theme="dark"] .block-dur {
+  background: rgba(255,255,255,0.06);
+}
+
+/* ── ADD BLOCK BUTTON ───────────────────────────────────────────── */
+.add-block-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--subtle);
+  transition: all var(--transition);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.add-block-btn:hover {
+  border-color: var(--subtle);
+  color: var(--muted);
+  background: rgba(255,255,255,0.06);
+}
