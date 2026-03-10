@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import './App.css';
-import { META, OPTION_A, OPTION_B, durToMin, minToLabel } from './data/scheduleData';
+import { META, OPTION_A, durToMin, minToLabel } from './data/scheduleData';
 import DayColumn from './components/DayColumn';
 import BlockModal from './components/BlockModal';
 import DayHeaderModal from './components/DayHeaderModal';
@@ -17,9 +17,7 @@ function cloneSchedule(s) {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('a');
-  const [scheduleA, setScheduleA] = useState(() => cloneSchedule(OPTION_A));
-  const [scheduleB, setScheduleB] = useState(() => cloneSchedule(OPTION_B));
+  const [schedule, setSchedule] = useState(() => cloneSchedule(OPTION_A));
   const [isDark, setIsDark] = useState(true);
 
   // Apply theme to body so CSS [data-theme="dark"] selectors work globally
@@ -31,9 +29,6 @@ export default function App() {
   const [blockModal, setBlockModal] = useState(null); // { block|null, dayId }
   const [dayModal,   setDayModal]   = useState(null); // day object
 
-  const currentSchedule = activeTab === 'a' ? scheduleA : scheduleB;
-  const setCurrentSchedule = activeTab === 'a' ? setScheduleA : setScheduleB;
-
   // ── Block CRUD ──────────────────────────────────────────────────
   const handleEditBlock = useCallback((block, dayId) => {
     setBlockModal({ block, dayId });
@@ -44,7 +39,7 @@ export default function App() {
   }, []);
 
   const handleSaveBlock = useCallback((savedBlock, dayId) => {
-    setCurrentSchedule(prev => ({
+    setSchedule(prev => ({
       ...prev,
       days: prev.days.map(day => {
         if (day.id !== dayId) return day;
@@ -58,11 +53,11 @@ export default function App() {
       }),
     }));
     setBlockModal(null);
-  }, [setCurrentSchedule]);
+  }, []);
 
   const handleDeleteBlock = useCallback((blockId, dayId) => {
     if (!confirm('Delete this block?')) return;
-    setCurrentSchedule(prev => ({
+    setSchedule(prev => ({
       ...prev,
       days: prev.days.map(day =>
         day.id !== dayId ? day : {
@@ -71,7 +66,7 @@ export default function App() {
         }
       ),
     }));
-  }, [setCurrentSchedule]);
+  }, []);
 
   // ── Day header CRUD ─────────────────────────────────────────────
   const handleEditHeader = useCallback((day) => {
@@ -79,20 +74,12 @@ export default function App() {
   }, []);
 
   const handleSaveDayHeader = useCallback((updatedDay) => {
-    setCurrentSchedule(prev => ({
+    setSchedule(prev => ({
       ...prev,
       days: prev.days.map(d => d.id === updatedDay.id ? { ...d, ...updatedDay } : d),
     }));
     setDayModal(null);
-  }, [setCurrentSchedule]);
-
-  // ── Computed totals ─────────────────────────────────────────────
-  const dayTotals = currentSchedule.days.map(day => {
-    const mins = day.blocks
-      .filter(b => b.category !== 'break')
-      .reduce((sum, b) => sum + durToMin(b.dur), 0);
-    return minToLabel(mins);
-  });
+  }, []);
 
   return (
     <div className="app">
@@ -127,24 +114,15 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── TABS ────────────────────────────────────────────────── */}
-      <div className="tabs">
-        <button className={`tab${activeTab === 'a' ? ' active' : ''}`} onClick={() => setActiveTab('a')}>
-          {scheduleA.label}
-        </button>
-        <button className={`tab${activeTab === 'b' ? ' active' : ''}`} onClick={() => setActiveTab('b')}>
-          {scheduleB.label}
-        </button>
-      </div>
-
       <div
         className="tab-desc"
-        dangerouslySetInnerHTML={{ __html: currentSchedule.description }}
+        style={{ marginTop: '1.5rem' }}
+        dangerouslySetInnerHTML={{ __html: schedule.description }}
       />
 
       {/* ── SCHEDULE GRID ────────────────────────────────────────── */}
-      <div className="schedule-grid" key={activeTab}>
-        {currentSchedule.days.map(day => (
+      <div className="schedule-grid">
+        {schedule.days.map(day => (
           <DayColumn
             key={day.id}
             day={day}
@@ -158,9 +136,8 @@ export default function App() {
 
       {/* ── TOTALS ───────────────────────────────────────────────── */}
       <div className="totals-row">
-        {currentSchedule.days.map((day, i) => (
+        {schedule.days.map((day) => (
           <div key={day.id} className="total-cell">
-            <strong>{dayTotals[i]}</strong>
             {day.name.split(' ')[0]}
           </div>
         ))}

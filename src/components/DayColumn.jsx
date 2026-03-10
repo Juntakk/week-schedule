@@ -50,7 +50,6 @@ export default function DayColumn({ day, onEditBlock, onDeleteBlock, onAddBlock,
             <div className="block-task">{block.task}</div>
             <div className="block-footer">
               <span className="block-client" style={{ color: cat.color }}>{cat.label}</span>
-              <span className="block-dur">{block.dur}</span>
             </div>
           </div>
         );
