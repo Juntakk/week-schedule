@@ -20,7 +20,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('a');
   const [scheduleA, setScheduleA] = useState(() => cloneSchedule(OPTION_A));
   const [scheduleB, setScheduleB] = useState(() => cloneSchedule(OPTION_B));
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   // Apply theme to body so CSS [data-theme="dark"] selectors work globally
   useEffect(() => {
